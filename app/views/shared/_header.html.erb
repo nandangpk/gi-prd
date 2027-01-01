@@ -1,0 +1,60 @@
+<div class="header">
+  <div class="header-left active">
+    <a href="/" class="logo logo-normal">
+      <%= image_tag("/img/logo-gunze.png", alt: "") %>
+    </a>
+    <a href="/" class="logo logo-white">
+      <%= image_tag("/img/logo-gunze.png", alt: "") %>
+    </a>
+    <a href="/" class="logo-small pt-2">
+      <%= image_tag("/img/logo-gunze.png", alt: "") %>
+    </a>
+    <a id="toggle_btn" href="javascript:void(0);">
+      <i data-feather="chevrons-left" class="feather-16"></i>
+    </a>
+  </div>
+
+  <a id="mobile_btn" class="mobile_btn" href="#sidebar">
+    <span class="bar-icon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </a>
+
+  <ul class="nav user-menu">
+    <li class="nav-item nav-item-box">
+      <a href="javascript:void(0);" id="btnFullscreen">
+        <i data-feather="maximize"></i>
+      </a>
+    </li>
+
+    <li class="nav-item dropdown has-arrow main-drop">
+      <a href="javascript:void(0);" class="dropdown-toggle nav-link userset" data-bs-toggle="dropdown">
+        <span class="user-info">
+          <span class="mx-2 px-1">
+            <i data-feather="user"></i>
+          </span>
+          <span class="user-detail">
+            <span class="user-role">Welcome</span>
+            <span class="user-name"><%= current_user.username %></span>
+          </span>
+        </span>
+      </a>
+      <div class="dropdown-menu dropdown-menu-end">
+        <div class="">
+          <%= button_to "/users/sign_out", method: :delete, class: "dropdown-item logout pb-2 text-start" do %>
+            <i class="me-2" data-feather="log-out"></i>Logout
+          <% end %>
+        </div>
+      </div>
+    </li>
+  </ul>
+
+  <div class="dropdown mobile-user-menu">
+    <a href="javascript:void(0);" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa fa-ellipsis-v"></i></a>
+    <div class="dropdown-menu dropdown-menu-right">
+      <%= button_to "Logout", "/users/sign_out", method: :delete, class: "dropdown-item" %>
+    </div>
+  </div>
+</div>

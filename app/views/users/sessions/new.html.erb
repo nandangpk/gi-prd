@@ -1,0 +1,192 @@
+<%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "login-page" }) do |f| %>
+  <div class="login-page__bg" aria-hidden="true"></div>
+  <div class="login-page__overlay" aria-hidden="true"></div>
+
+  <div class="login-page__stack">
+    <div class="login-page__panel">
+      <div class="login-logo text-center mx-auto">
+        <%= image_tag "/img/logo-gunze.png", alt: "Logo", class: "img-fluid" %>
+      </div>
+
+      <div class="login-userheading">
+      </div>
+
+      <% if flash[:alert].present? %>
+        <div class="alert alert-danger py-2 small" role="alert"><%= flash[:alert] %></div>
+      <% end %>
+
+      <div class="form-login">
+        <%= f.text_field :username,
+              class: "form-control",
+              autofocus: true,
+              autocomplete: "username",
+              placeholder: "Username",
+              required: true %>
+      </div>
+
+      <div class="form-login">
+        <%= f.password_field :password,
+              class: "form-control pass-input",
+              autocomplete: "current-password",
+              placeholder: "Password",
+              required: true %>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <% if devise_mapping.rememberable? %>
+          <div class="form-check mb-0">
+            <%= f.check_box :remember_me, class: "form-check-input" %>
+            <%= f.label :remember_me, "Remember me", class: "form-check-label" %>
+          </div>
+        <% end %>
+
+        <% if devise_mapping.recoverable? %>
+          <%= link_to "Forgot password?", new_password_path(resource_name), class: "hover-a small" %>
+        <% end %>
+      </div>
+
+      <div class="form-login">
+        <%= f.submit "Sign In", class: "btn btn-primary w-100" %>
+      </div>
+    </div>
+
+    <div class="login-page__footer">
+      <p class="mb-0 text-center fw-bold">Developed and maintained by <a href="https://rafisma.com" target="_blank" class="text-white text-decoration-underline">PT. Rafisma Solusi Pratama</a></p>
+    </div>
+  </div>
+<% end %>
+
+<style>
+  form.login-page {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+  }
+
+  .login-page__bg {
+    position: absolute;
+    inset: -20px;
+    background: url("/img/building-cartoon.png") center center / cover no-repeat;
+    filter: blur(6px) saturate(1.05);
+    transform: scale(1.05);
+    z-index: 0;
+  }
+
+  .login-page__overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(160deg, rgba(17, 24, 39, 0.55) 0%, rgba(17, 24, 39, 0.35) 45%, rgba(17, 24, 39, 0.6) 100%);
+    z-index: 1;
+  }
+
+  .login-page__stack {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .login-page__panel {
+    width: 100%;
+    padding: 36px 32px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .login-page__footer {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+
+  .login-page__panel .login-logo {
+    max-width: 140px;
+    margin-bottom: 24px;
+  }
+
+  .login-page__panel .login-userheading {
+    margin: 0 0 24px;
+  }
+
+  .login-page__panel .login-userheading h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: #111827;
+  }
+
+  .login-page__panel .login-userheading h4 {
+    font-size: 14px;
+    font-weight: 400;
+    color: #4b5563;
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .login-page__panel .form-login {
+    margin-bottom: 15px;
+  }
+
+  .login-page__panel .form-login label {
+    width: 100%;
+    color: #212B36;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    display: block;
+  }
+
+  .login-page__panel .form-login input.form-control {
+    display: block !important;
+    width: 100% !important;
+    height: 42px;
+    border: 1px solid rgba(145, 158, 171, 0.32);
+    border-radius: 8px;
+    padding: 0 14px;
+    background: #fff;
+  }
+
+  .login-page__panel .form-login input.form-control:focus {
+    border-color: #FF9F43;
+    box-shadow: 0 0 0 0.15rem rgba(255, 159, 67, 0.2);
+  }
+
+  .login-page__panel .form-login .btn-login {
+    width: 100%;
+    font-weight: 700;
+    background: #FF9F43;
+    border-color: #FF9F43;
+    color: #fff;
+    margin-top: 8px;
+    border-radius: 8px;
+    padding: 10px 16px;
+  }
+
+  .login-page__panel .form-login .btn-login:hover {
+    background: #f08c2a;
+    border-color: #f08c2a;
+    color: #fff;
+  }
+
+  @media (max-width: 575.98px) {
+    .login-page__panel {
+      padding: 28px 20px;
+      border-radius: 12px;
+    }
+
+    .login-page__bg {
+      filter: blur(4px) saturate(1.05);
+    }
+  }
+</style>
